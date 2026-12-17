@@ -1,0 +1,6 @@
+AirCaps AI provider for the Vercel AI SDK
+Copyright 2026 AirCaps AI
+
+Portions of this package follow the structure of the provider packages in the
+Vercel AI SDK (https://github.com/vercel/ai), Copyright 2023 Vercel, Inc.,
+licensed under the Apache License, Version 2.0.

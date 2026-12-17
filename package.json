@@ -1,0 +1,69 @@
+{
+  "name": "@aircaps/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "AirCaps AI provider for the Vercel AI SDK: A5S Async v1 speech-to-text with speaker labels and word timestamps",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/provider": "^4.0.43",
+    "@ai-sdk/provider-utils": "^5.0.95"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ai": "^7.1.13",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "zod": "^4.1.8"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "aircaps",
+    "speech-to-text",
+    "transcription",
+    "diarization"
+  ],
+  "homepage": "https://aircaps.ai/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aircaps/ai-sdk-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aircaps/ai-sdk-provider/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
