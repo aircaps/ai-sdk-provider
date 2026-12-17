@@ -5,7 +5,7 @@ description: AirCaps AI provider for AI SDK 7
 
 # AirCaps AI
 
-[AirCaps AI](https://aircaps.ai) provides an AI SDK provider for its A5S Async v1 speech-to-text model, which transcribes recorded audio with speaker labels and word timestamps in nine languages.
+[AirCaps AI](https://aircaps.ai) provides an AI SDK provider for two speech-to-text models: A5S Async v1, which transcribes recorded audio with speaker labels and word timestamps, and AirCaps AI Live-1, which transcribes live audio in real time with end-of-turn detection. Both cover nine languages.
 
 The AirCaps AI provider is a good fit if you want:
 
@@ -13,6 +13,7 @@ The AirCaps AI provider is a good fit if you want:
 - **Word timestamps**: word-level timings for captions, search, and highlighting
 - **Domain vocabulary**: key terms for names and product words that general models miss
 - **URL input**: AirCaps AI can fetch the audio from a URL itself
+- **Live transcription**: real-time partial and final transcripts, with the model deciding when each turn ends
 
 Learn more in the [AirCaps AI documentation](https://aircaps.ai/docs).
 
@@ -69,6 +70,10 @@ const aircaps = createAirCaps({
 - **baseURL** _string_
 
   Base URL for API calls. The default is `https://api.aircaps.com/v1`.
+
+- **webSocket** _WebSocket constructor_
+
+  WebSocket class for Live-1. Pass one that sends headers, such as the `ws` package's, to connect to the nearest Live-1 server.
 
 - **headers** _Record&lt;string,string&gt;_
 
@@ -151,11 +156,39 @@ The following provider options are available in `providerOptions.aircaps`:
 
 The request waits up to 120 seconds for the transcript. Longer jobs fail with a `timeout` error and are not billed.
 
+### Live Transcription
+
+AirCaps AI Live-1 transcribes live audio with `streamTranscription`. Send 16 kHz, mono, 16-bit little-endian PCM:
+
+```ts
+import { aircaps } from '@aircaps/ai-sdk-provider';
+import { streamTranscription } from 'ai';
+
+declare const microphone: ReadableStream<Uint8Array>;
+
+const result = streamTranscription({
+  model: aircaps.transcription('aircaps-live-1'),
+  audio: microphone,
+  inputAudioFormat: { type: 'audio/pcm', rate: 16000 },
+});
+
+for await (const part of result.fullStream) {
+  if (part.type === 'transcript-final') console.log(part.text);
+}
+```
+
+Live-1 ends each turn itself and sends that turn's final transcript. `providerMetadata.aircaps.endOfTurn` says whether the model ended the turn. Set `endOfTurn: false` in `providerOptions.aircaps` to get one final when the audio ends instead. The provider paces audio to real time, so audio read from a file streams at the speed it was recorded.
+
+By default the provider creates a short-lived client token with your API key and connects with the global `WebSocket`. To connect to the nearest Live-1 server, pass a WebSocket class that sends headers, such as the one from the `ws` package, as `createAirCaps({ webSocket: WebSocket })`.
+
+Live-1 accepts `language` (including `auto`), `keyterms`, `smartFormat`, `backgroundSuppression`, `endOfTurn`, `endOfTurnMode` (`min_latency`, `balanced` or `max_accuracy`), `endOfTurnThreshold`, `minTurnSilenceMs`, `maxTurnSilenceMs` and `vadThreshold` in `providerOptions.aircaps`. See the [Live-1 guide](https://aircaps.ai/docs/guides/live-1) for their ranges.
+
 ### Model Capabilities
 
-| Model          | Transcription | Streaming | Duration  | Segments  | Language  |
-| -------------- | ------------- | --------- | --------- | --------- | --------- |
-| `a5s-async-v1` | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
+| Model            | Transcription | Streaming | Duration  | Segments  | Language  |
+| ---------------- | ------------- | --------- | --------- | --------- | --------- |
+| `a5s-async-v1`   | <Check />     | <Cross /> | <Check /> | <Check /> | <Check /> |
+| `aircaps-live-1` | <Cross />     | <Check /> | <Check /> | <Cross /> | <Check /> |
 
 ## Additional Resources
 

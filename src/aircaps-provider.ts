@@ -12,7 +12,10 @@ import {
   withUserAgentSuffix,
   type FetchFunction,
   type Resolvable,
+  type WebSocketConstructor,
 } from '@ai-sdk/provider-utils';
+import { AirCapsLiveTranscriptionModel } from './aircaps-live-transcription-model';
+import type { AirCapsLiveTranscriptionModelOptions } from './aircaps-live-transcription-model-options';
 import { AirCapsTranscriptionModel } from './aircaps-transcription-model';
 import type {
   AirCapsTranscriptionModelId,
@@ -22,7 +25,7 @@ import { VERSION } from './version';
 
 type AirCapsTranscription = WithProviderOptions<
   TranscriptionModelV4,
-  { aircaps?: ExtensibleProviderOptions<AirCapsTranscriptionModelOptions> }
+  { aircaps?: ExtensibleProviderOptions<AirCapsTranscriptionModelOptions & AirCapsLiveTranscriptionModelOptions> }
 >;
 
 export interface AirCapsProvider extends ProviderV4 {
@@ -59,7 +62,16 @@ export interface AirCapsProviderSettings {
    * Custom fetch implementation, for example to intercept requests in tests.
    */
   fetch?: FetchFunction;
+
+  /**
+   * WebSocket implementation for Live-1. Pass one that sends handshake headers, such as `WebSocket` from
+   * the `ws` package, to connect to the nearest Live-1 server with your API key. Without it, Live-1 uses the
+   * global `WebSocket` and a short-lived client token.
+   */
+  webSocket?: WebSocketConstructor;
 }
+
+const LIVE_MODELS = new Set(['aircaps-live-1']);
 
 /**
  * Creates an AirCaps AI provider instance.
@@ -82,13 +94,18 @@ export function createAirCaps(options: AirCapsProviderSettings = {}): AirCapsPro
       ),
     );
 
+  const config = {
+    provider: 'aircaps.transcription',
+    url: ({ path }: { path: string }) => `${baseURL}${path}`,
+    headers: getHeaders,
+    fetch: options.fetch,
+    webSocket: options.webSocket,
+  };
+
   const createTranscriptionModel = (modelId: AirCapsTranscriptionModelId) =>
-    new AirCapsTranscriptionModel(modelId, {
-      provider: 'aircaps.transcription',
-      url: ({ path }) => `${baseURL}${path}`,
-      headers: getHeaders,
-      fetch: options.fetch,
-    });
+    LIVE_MODELS.has(modelId)
+      ? new AirCapsLiveTranscriptionModel(modelId, config)
+      : new AirCapsTranscriptionModel(modelId, config);
 
   const provider = function (modelId: AirCapsTranscriptionModelId) {
     return { transcription: createTranscriptionModel(modelId) };

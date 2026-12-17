@@ -4,4 +4,5 @@ export type {
   AirCapsTranscriptionModelId,
   AirCapsTranscriptionModelOptions,
 } from './aircaps-transcription-model-options';
+export type { AirCapsLiveTranscriptionModelOptions } from './aircaps-live-transcription-model-options';
 export { VERSION } from './version';

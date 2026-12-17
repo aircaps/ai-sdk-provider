@@ -1,6 +1,6 @@
 import { z } from 'zod/v4';
 
-export type AirCapsTranscriptionModelId = 'a5s-async-v1' | (string & {});
+export type AirCapsTranscriptionModelId = 'a5s-async-v1' | 'aircaps-live-1' | (string & {});
 
 export const aircapsTranscriptionModelOptions = z.object({
   /**
