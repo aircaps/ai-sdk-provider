@@ -61,7 +61,16 @@ const result = await transcribe({
   },
 });
 
-for (const segment of result.providerMetadata?.aircaps.segments ?? []) {
+type SpeakerSegment = {
+  speakerLabel: string;
+  startSecond: number;
+  endSecond: number;
+  text: string;
+};
+const segments = (result.providerMetadata?.aircaps?.segments ??
+  []) as SpeakerSegment[];
+
+for (const segment of segments) {
   console.log(segment.speakerLabel, segment.startSecond, segment.text);
 }
 ```
