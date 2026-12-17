@@ -1,5 +1,5 @@
 {
-  "name": "@aircaps/ai-sdk-provider",
+  "name": "@aircaps-ai/ai-sdk-provider",
   "version": "0.1.0",
   "description": "AirCaps AI provider for the Vercel AI SDK: A5S Async v1 speech-to-text with speaker labels and word timestamps",
   "license": "Apache-2.0",

@@ -19,21 +19,21 @@ Learn more in the [AirCaps AI documentation](https://aircaps.ai/docs).
 
 ## Setup
 
-The `@aircaps/ai-sdk-provider` package supports AI SDK 7 and the Provider V4 specification.
+The `@aircaps-ai/ai-sdk-provider` package supports AI SDK 7 and the Provider V4 specification.
 
 <Tabs items={['pnpm', 'npm', 'yarn', 'bun']}>
   <Tab>
-    <Snippet text="pnpm add @aircaps/ai-sdk-provider ai@^7" dark />
+    <Snippet text="pnpm add @aircaps-ai/ai-sdk-provider ai@^7" dark />
   </Tab>
   <Tab>
-    <Snippet text="npm install @aircaps/ai-sdk-provider ai@^7" dark />
+    <Snippet text="npm install @aircaps-ai/ai-sdk-provider ai@^7" dark />
   </Tab>
   <Tab>
-    <Snippet text="yarn add @aircaps/ai-sdk-provider ai@^7" dark />
+    <Snippet text="yarn add @aircaps-ai/ai-sdk-provider ai@^7" dark />
   </Tab>
 
   <Tab>
-    <Snippet text="bun add @aircaps/ai-sdk-provider ai@^7" dark />
+    <Snippet text="bun add @aircaps-ai/ai-sdk-provider ai@^7" dark />
   </Tab>
 </Tabs>
 
@@ -45,16 +45,16 @@ export AIRCAPS_API_KEY="your_api_key_here"
 
 ## Provider Instance
 
-You can import the default provider instance `aircaps` from `@aircaps/ai-sdk-provider`:
+You can import the default provider instance `aircaps` from `@aircaps-ai/ai-sdk-provider`:
 
 ```ts
-import { aircaps } from '@aircaps/ai-sdk-provider';
+import { aircaps } from '@aircaps-ai/ai-sdk-provider';
 ```
 
 If you need a customized setup, use `createAirCaps`:
 
 ```ts
-import { createAirCaps } from '@aircaps/ai-sdk-provider';
+import { createAirCaps } from '@aircaps-ai/ai-sdk-provider';
 
 const aircaps = createAirCaps({
   apiKey: process.env.AIRCAPS_API_KEY,
@@ -88,7 +88,7 @@ const aircaps = createAirCaps({
 Create a transcription model with `aircaps.transcription()` and pass it to `transcribe`:
 
 ```ts
-import { aircaps } from '@aircaps/ai-sdk-provider';
+import { aircaps } from '@aircaps-ai/ai-sdk-provider';
 import { transcribe } from 'ai';
 import { readFile } from 'node:fs/promises';
 
@@ -108,7 +108,7 @@ console.log(result.segments);
 Pass `timestampGranularities: ['word']` for word timings and `diarize: true` for speakers. The speakers are in `providerMetadata.aircaps`:
 
 ```ts
-import { aircaps } from '@aircaps/ai-sdk-provider';
+import { aircaps } from '@aircaps-ai/ai-sdk-provider';
 import { transcribe } from 'ai';
 import { readFile } from 'node:fs/promises';
 
@@ -161,7 +161,7 @@ The request waits up to 120 seconds for the transcript. Longer jobs fail with a 
 AirCaps AI Live-1 transcribes live audio with `streamTranscription`. Send 16 kHz, mono, 16-bit little-endian PCM:
 
 ```ts
-import { aircaps } from '@aircaps/ai-sdk-provider';
+import { aircaps } from '@aircaps-ai/ai-sdk-provider';
 import { streamTranscription } from 'ai';
 
 declare const microphone: ReadableStream<Uint8Array>;
@@ -193,6 +193,6 @@ Live-1 accepts `language` (including `auto`), `keyterms`, `smartFormat`, `backgr
 ## Additional Resources
 
 - [AirCaps AI Provider Repository](https://github.com/aircaps/ai-sdk-provider)
-- [NPM Package](https://www.npmjs.com/package/@aircaps/ai-sdk-provider)
+- [NPM Package](https://www.npmjs.com/package/@aircaps-ai/ai-sdk-provider)
 - [AirCaps AI Documentation](https://aircaps.ai/docs)
 - [AirCaps AI Pricing](https://aircaps.ai/pricing)

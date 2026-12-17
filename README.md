@@ -5,7 +5,7 @@ The AirCaps AI provider adds speech-to-text to the [AI SDK](https://ai-sdk.dev):
 ## Setup
 
 ```bash
-npm install @aircaps/ai-sdk-provider ai
+npm install @aircaps-ai/ai-sdk-provider ai
 ```
 
 Create an API key in the [AirCaps AI console](https://console.aircaps.ai/api-keys) and set it as `AIRCAPS_API_KEY`.
@@ -15,13 +15,13 @@ Create an API key in the [AirCaps AI console](https://console.aircaps.ai/api-key
 Import the default instance:
 
 ```ts
-import { aircaps } from '@aircaps/ai-sdk-provider';
+import { aircaps } from '@aircaps-ai/ai-sdk-provider';
 ```
 
 Or create one with your own settings:
 
 ```ts
-import { createAirCaps } from '@aircaps/ai-sdk-provider';
+import { createAirCaps } from '@aircaps-ai/ai-sdk-provider';
 
 const aircaps = createAirCaps({
   apiKey: process.env.AIRCAPS_API_KEY, // the default
@@ -35,7 +35,7 @@ const aircaps = createAirCaps({
 
 ```ts
 import { transcribe } from 'ai';
-import { aircaps } from '@aircaps/ai-sdk-provider';
+import { aircaps } from '@aircaps-ai/ai-sdk-provider';
 import { readFile } from 'node:fs/promises';
 
 const result = await transcribe({
@@ -89,7 +89,7 @@ The request waits up to 120 seconds for the transcript. Longer jobs fail with a 
 
 ```ts
 import { streamTranscription } from 'ai';
-import { aircaps } from '@aircaps/ai-sdk-provider';
+import { aircaps } from '@aircaps-ai/ai-sdk-provider';
 
 const result = streamTranscription({
   model: aircaps.transcription('aircaps-live-1'),
